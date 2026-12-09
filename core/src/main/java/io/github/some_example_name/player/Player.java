@@ -1,0 +1,34 @@
+package io.github.some_example_name.player;
+
+public class Player {
+
+
+
+    private float x;
+    private float y;
+    private float health;
+    private float maxHealth;
+
+
+    public Player (float startX, float startY) {
+        this.x = startX;        // Startwert ins Feld kopieren
+        this.y = startY;
+        this.maxHealth = 100;
+        this.health = maxHealth;
+
+    }
+    public float getX() { return x; }
+    public float getY() { return y; }
+    public float getHealth() { return health; }
+
+    public void setY(float y) {
+        this.y = y;
+    }
+
+    public void Move (float dx, float dy) {
+        x = x + dx;
+        y = y + dy;
+
+    }
+
+}
