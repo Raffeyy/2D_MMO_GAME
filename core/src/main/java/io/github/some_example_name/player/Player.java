@@ -10,8 +10,9 @@ public class Player {
     private float maxHealth;
 
 
+
     public Player (float startX, float startY) {
-        this.x = startX;        // Startwert ins Feld kopieren
+        this.x = startX;
         this.y = startY;
         this.maxHealth = 100;
         this.health = maxHealth;

@@ -11,13 +11,25 @@ public class World {
     private Texture dirtTex;
     private Texture stoneTex;
     private Texture skyTex;
+    private Texture woodTex;
+    private Texture leafTex;
 
-    private static final int WIDTH  = 200;
-    private static final int HEIGHT = 60;
+
+    private static final int WIDTH  = 2000;
+    private static final int HEIGHT = 200;
+    private static final int treeHeight = 40;
     private int[][] map = new int[HEIGHT][WIDTH];
+
+    public void removeBlock(int row, int col) {
+
+
+        map[col][row] = 0;
+
+    }
 
     private void generate() {
         int groundHeight = 30;
+
 
         for (int col = 0; col < WIDTH; col++) {
 
@@ -35,15 +47,43 @@ public class World {
                     map[row][col] = 1;
                 }
 
+
+
             }
+            if (MathUtils.randomBoolean(0.1f)) {
+                int trunkHeight = 8;
+                int trunkPoint = groundHeight + trunkHeight;
+
+                for (int i = 1; i <= trunkHeight; i++) {
+                    map[groundHeight + i][col] = 4;
+                }
+
+                for (int dy = -2; dy <= 2; dy++) {
+                    for (int dx = -1; dx <= 1; dx++) {
+                        boolean isCorner =  Math.abs(dx) == 1 && (dy == 0 || dy == 2);
+                        if (isCorner) {
+                            continue;
+                        }
+
+                        if (dx < trunkPoint) {
+                            map[trunkPoint + dy][col + dx] = 5;
+                        }
+                    }
+
+                }
+            }
+
         }
     }
 
     public World() {
         generate();
+
         grassTex = new Texture("tiles/grass.png");
         dirtTex  = new Texture("tiles/dirt.png");
         stoneTex = new Texture("tiles/stone.png");
+        woodTex = new Texture("tiles/wood.png");
+        leafTex = new Texture("tiles/leaves.png");
         skyTex   = new Texture("sky.png");
     }
 
@@ -56,7 +96,11 @@ public class World {
                 Texture tex;
                 if (tile == 1) tex = grassTex;
                 else if (tile == 2) tex = dirtTex;
-                else tex = stoneTex;
+                else if (tile == 4) tex = woodTex;
+                else if (tile == 5) tex = leafTex;
+                else if (tile == 6) tex = skyTex;
+
+                 else tex = stoneTex;
                 batch.draw(tex, spalte * TILE, zeile * TILE, TILE, TILE);
             }
         }
@@ -65,7 +109,9 @@ public class World {
     public boolean isSolid(float x, float y) {
         int spalte = (int) (x / TILE);
         int zeile  = (int) (y / TILE);
-        if (zeile < 0 || zeile >= map.length || spalte < 0 || spalte >= map[0].length) {
+        int baum = (int) (treeHeight / TILE);
+
+        if (zeile < 0 || zeile >= map.length ||spalte < 0 || spalte >= map[0].length) {
             return false;
         }
         return map[zeile][spalte] != 0;
@@ -76,5 +122,7 @@ public class World {
         dirtTex.dispose();
         stoneTex.dispose();
         skyTex.dispose();
+        woodTex.dispose();
+        leafTex.dispose();
     }
 }
