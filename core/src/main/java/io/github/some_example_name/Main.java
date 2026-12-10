@@ -15,7 +15,7 @@ import io.github.some_example_name.hud.Hotbar;
 import io.github.some_example_name.hud.Inventory;
 import io.github.some_example_name.player.BlockBreaker;
 import io.github.some_example_name.player.Player;
-
+import io.github.some_example_name.world.Background;
 import io.github.some_example_name.world.World;
 
 
@@ -30,6 +30,7 @@ public class Main extends ApplicationAdapter {
     private BlockBreaker blockBreaker;
     private World world;
     private HealthBar healthBar;
+    private Background background;
 
     private OrthographicCamera camera;
     private OrthographicCamera hudCamera;
@@ -57,6 +58,7 @@ public class Main extends ApplicationAdapter {
         player = new Player(100, 50);
         world = new World();
         inventory = new Inventory();
+        background = new Background();
         blockBreaker = new BlockBreaker();
         healthBar = new HealthBar(100,  400);
         testCharacter = new Texture("Hero.png");
@@ -118,7 +120,7 @@ public class Main extends ApplicationAdapter {
 
         }
 
-        blockBreaker.update(camera, world);
+        blockBreaker.update(camera, world, inventory);
 
 
 
@@ -143,7 +145,11 @@ public class Main extends ApplicationAdapter {
         batch.begin();
         hotbar.draw(batch);
 
+
+
+
         batch.setProjectionMatrix(camera.combined);
+        background.draw(batch, camera);
         world.draw(batch);
 
         stateTime += delta;

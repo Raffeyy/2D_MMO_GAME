@@ -26,6 +26,10 @@ public class Player {
         this.y = y;
     }
 
+    public void setHealth(float health) {
+        this.health = health;
+    }
+
     public void Move (float dx, float dy) {
         x = x + dx;
         y = y + dy;

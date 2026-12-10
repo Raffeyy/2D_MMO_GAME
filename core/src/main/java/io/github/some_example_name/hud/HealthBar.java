@@ -32,6 +32,7 @@ public class HealthBar {
     public void draw (SpriteBatch batch, Player player) {
 
         batch.draw(healthFrame, 1050, 670, 200, 20);
+        player.setHealth(190);
         batch.draw(healthBarFilled, 1055, 673, player.getHealth(), 13);
 
     }

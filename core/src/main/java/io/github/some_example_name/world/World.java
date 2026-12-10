@@ -13,6 +13,8 @@ public class World {
     private Texture skyTex;
     private Texture woodTex;
     private Texture leafTex;
+    private float x;
+    private float y;
 
 
     private static final int WIDTH  = 2000;
@@ -20,12 +22,8 @@ public class World {
     private static final int treeHeight = 40;
     private int[][] map = new int[HEIGHT][WIDTH];
 
-    public void removeBlock(int row, int col) {
+    public void removeBlock(int col, int row) { map[row][col] = 0; }
 
-
-        map[col][row] = 0;
-
-    }
 
     private void generate() {
         int groundHeight = 30;
@@ -74,6 +72,7 @@ public class World {
             }
 
         }
+
     }
 
     public World() {
@@ -84,11 +83,10 @@ public class World {
         stoneTex = new Texture("tiles/stone.png");
         woodTex = new Texture("tiles/wood.png");
         leafTex = new Texture("tiles/leaves.png");
-        skyTex   = new Texture("sky.png");
+
     }
 
     public void draw(SpriteBatch batch) {
-        batch.draw(skyTex, 1000, 0, 6400, 4800);
         for (int zeile = 0; zeile < map.length; zeile++) {
             for (int spalte = 0; spalte < map[zeile].length; spalte++) {
                 int tile = map[zeile][spalte];
@@ -98,12 +96,24 @@ public class World {
                 else if (tile == 2) tex = dirtTex;
                 else if (tile == 4) tex = woodTex;
                 else if (tile == 5) tex = leafTex;
-                else if (tile == 6) tex = skyTex;
+
 
                  else tex = stoneTex;
-                batch.draw(tex, spalte * TILE, zeile * TILE, TILE, TILE);
+                    float hell;
+
+                if (zeile >= 28) hell = 1f;          // Oberfläche
+                else if (zeile >= 20) hell = 0.7f;
+                else if (zeile >= 10) hell = 0.45f;
+                else hell = 0.25f;                   // ganz tief
+                batch.setColor(hell, hell, hell, 1f);
+
+
+
+                     batch.draw(tex, spalte * TILE, zeile * TILE, TILE, TILE);
+
             }
         }
+        batch.setColor(1f, 1f, 1f, 1f);
     }
 
     public boolean isSolid(float x, float y) {
@@ -117,11 +127,17 @@ public class World {
         return map[zeile][spalte] != 0;
     }
 
+    public int getBlock(int col, int row) {
+        if (row < 0 || row >= map.length || col < 0 || col >= map[0].length) return 0;
+        return map[row][col];
+    }
+
+
+
     public void dispose() {
         grassTex.dispose();
         dirtTex.dispose();
         stoneTex.dispose();
-        skyTex.dispose();
         woodTex.dispose();
         leafTex.dispose();
     }

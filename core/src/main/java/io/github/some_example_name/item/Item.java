@@ -9,8 +9,8 @@ public class Item {
 
 
     public Item(String dirt, Texture texture) {
-        this.dirt = new String();
-        dirt_block = new Texture("tiles/dirt.png");
+        this.dirt = dirt;
+        dirt_block = texture;
 
 
 
