@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import io.github.some_example_name.item.Item;
 
 
 public class Hotbar {
@@ -13,8 +14,11 @@ public class Hotbar {
     private Texture hotbarSelectedTex;
     private float x, y;
     private int selectedSlot = 0;
+    private Inventory inventory;
 
-
+    public int getSelectedSlot() {
+        return selectedSlot;
+    }
 
     public Hotbar(float x, float y) {
         this.x = (1280 - 212 * SCALE) / 2;
@@ -28,7 +32,7 @@ public class Hotbar {
 
     private static final int SCALE = 2;
 
-    public void draw(SpriteBatch batch) {
+    public void draw(SpriteBatch batch, Inventory inventory) {
         batch.draw(hotbarTex, x, y, 210 * SCALE, 28 * SCALE);
 
         for (int i = 0; i < 10; i++) {
@@ -36,10 +40,17 @@ public class Hotbar {
             float slotY = y + 4 * SCALE;
 
             Texture tex;
+
             if (i == selectedSlot) tex = hotbarSelectedTex;
             else tex = hotbarSlotTex;
 
+
             batch.draw(tex, slotX, slotY, 20 * SCALE, 20 * SCALE);
+            Item item = inventory.getItem(i);
+            if (item != null) {
+                batch.draw(item.getDirt_block(), slotX + 4 * SCALE, slotY + 4 * SCALE, 12 * SCALE, 12 * SCALE);
+            }
+
 
         }
         if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_1)) {

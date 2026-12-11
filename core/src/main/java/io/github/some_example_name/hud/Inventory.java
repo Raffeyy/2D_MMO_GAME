@@ -19,10 +19,12 @@ public class Inventory {
     public Inventory() {
         //inventoryFrame = new Texture("items/inventory_bg.png");
         inventorySlot = new Texture("items/slot.png");
-        
-
 
     }
+
+
+
+
 
     private static final int SCALE = 2;
     public void draw (SpriteBatch batch) {
@@ -42,7 +44,15 @@ public class Inventory {
 
 
 
+
         }
+    public Item getItem(int index) {
+        return items[index];
+    }
+
+            public void removeItem(int index) {
+                    items[index] = null;
+                }
 
         public void addItem(Item item) {
         for (int i = 0; i < items.length; i++) {
@@ -53,6 +63,10 @@ public class Inventory {
         }
 
         }
+
+
+
+
     }
 
 

@@ -14,6 +14,7 @@ import io.github.some_example_name.hud.HealthBar;
 import io.github.some_example_name.hud.Hotbar;
 import io.github.some_example_name.hud.Inventory;
 import io.github.some_example_name.player.BlockBreaker;
+import io.github.some_example_name.player.BlockPlacer;
 import io.github.some_example_name.player.Player;
 import io.github.some_example_name.world.Background;
 import io.github.some_example_name.world.World;
@@ -28,6 +29,7 @@ public class Main extends ApplicationAdapter {
     private Player player;
     private Inventory inventory;
     private BlockBreaker blockBreaker;
+    private BlockPlacer blockPlacer;
     private World world;
     private HealthBar healthBar;
     private Background background;
@@ -60,6 +62,7 @@ public class Main extends ApplicationAdapter {
         inventory = new Inventory();
         background = new Background();
         blockBreaker = new BlockBreaker();
+        blockPlacer = new BlockPlacer();
         healthBar = new HealthBar(100,  400);
         testCharacter = new Texture("Hero.png");
         charakterAttack = new Texture("hero_attack.png");
@@ -125,6 +128,8 @@ public class Main extends ApplicationAdapter {
         }
 
         blockBreaker.update(camera, world, inventory);
+        blockPlacer.update(camera, world, inventory, hotbar);
+
 
 
 
@@ -140,6 +145,7 @@ public class Main extends ApplicationAdapter {
 
 
 
+
         camera.position.set(player.getX(), player.getY(), 0);
         camera.update();
 
@@ -147,7 +153,7 @@ public class Main extends ApplicationAdapter {
         ScreenUtils.clear(0.5f, 0.75f, 1f, 1f);
 
         batch.begin();
-        hotbar.draw(batch);
+        hotbar.draw(batch, inventory);
 
 
 
@@ -188,7 +194,7 @@ public class Main extends ApplicationAdapter {
 
 
 
-        hotbar.draw(batch);
+        hotbar.draw(batch, inventory);
         healthBar.draw(batch, player);
         healthBar.showPlayerHealth(batch);
 

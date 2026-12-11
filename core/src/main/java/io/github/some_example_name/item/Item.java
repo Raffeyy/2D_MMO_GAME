@@ -12,9 +12,8 @@ public class Item {
         this.dirt = dirt;
         dirt_block = texture;
 
-
-
     }
+
     public String getDirt() {
         return dirt;
     }

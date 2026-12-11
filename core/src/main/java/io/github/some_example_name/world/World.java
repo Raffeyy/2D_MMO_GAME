@@ -18,11 +18,13 @@ public class World {
 
 
     private static final int WIDTH  = 2000;
-    private static final int HEIGHT = 200;
+    private static final int HEIGHT = 500;
     private static final int treeHeight = 60;
+    private int blockType;
     private int[][] map = new int[HEIGHT][WIDTH];
 
     public void removeBlock(int col, int row) { map[row][col] = 0; }
+    public void setBlock(int col, int row, int blockType){map[row][col] = blockType;}
 
 
     private void generate() {
