@@ -114,6 +114,11 @@ public class Main extends ApplicationAdapter {
             stateTime = 0;
             isAttacking = true;
         }
+        if (Gdx.input.isKeyJustPressed(Input.Keys.SHIFT_LEFT)) {
+
+        }
+
+
         boolean inventoryToggle= false;
         if (Gdx.input.isKeyPressed(Input.Keys.B)) {
             inventoryToggle = true;

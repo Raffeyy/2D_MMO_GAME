@@ -91,6 +91,11 @@ public class Hotbar {
         hotbarSelectedTex.dispose();
     }
 
+    public void isHotbarFull( ) {
+
+
+    }
+
 
 
 

@@ -12,10 +12,15 @@ import io.github.some_example_name.world.World;
 public class BlockBreaker {
     private Item dirtItem;
     private Item stoneItem;
+    private Item woodItem;
+    private Item leafItem;
 
     public BlockBreaker() {
         dirtItem  = new Item("dirt",  new Texture("tiles/dirt.png"));
         stoneItem = new Item("stone", new Texture("tiles/stone.png"));
+        woodItem = new Item("wood", new Texture("tiles/wood.png"));
+        leafItem = new Item("leaf", new Texture("tiles/leaves.png"));
+
     }
 
     public void update(OrthographicCamera camera, World world, Inventory inventory) {
@@ -30,6 +35,10 @@ public class BlockBreaker {
                 Item drop = null;
                 if (block == 2) drop = dirtItem;
                 else if (block == 3) drop = stoneItem;
+                else if (block == 4) drop =  woodItem;
+                else if (block == 5) drop = leafItem;
+
+
 
                 if (drop != null) inventory.addItem(drop);
                 world.removeBlock(col, row);

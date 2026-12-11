@@ -1,5 +1,10 @@
 package io.github.some_example_name.player;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.math.Vector3;
+import io.github.some_example_name.world.World;
+
 public class Player {
 
 
@@ -8,8 +13,6 @@ public class Player {
     private float y;
     private float health;
     private float maxHealth;
-
-
 
     public Player (float startX, float startY) {
         this.x = startX;
@@ -35,5 +38,6 @@ public class Player {
         y = y + dy;
 
     }
+
 
 }

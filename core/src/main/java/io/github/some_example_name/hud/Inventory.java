@@ -17,9 +17,9 @@ public class Inventory {
 
 
     public Inventory() {
-        inventoryFrame = new Texture("items/inventory_bg.png");
+        //inventoryFrame = new Texture("items/inventory_bg.png");
         inventorySlot = new Texture("items/slot.png");
-        items[0] = new Item("dirt", new Texture("tiles/dirt.png"));
+        
 
 
     }
@@ -31,7 +31,7 @@ public class Inventory {
             for (int col = 0; col < 10; col++) {   // je 10 Slots
                 float slotX = x + (6 + col * 20) * SCALE;
                 float slotY = y + (6 + row * 20) * SCALE;
-                batch.draw(inventoryFrame, slotX, slotY, 25 * SCALE, 25 * SCALE);
+
                 batch.draw(inventorySlot, slotX, slotY, 20 * SCALE, 20 * SCALE);
                 int index = row * 10 + col;
                 if (items[index] != null) {
