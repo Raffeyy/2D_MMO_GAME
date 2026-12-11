@@ -17,8 +17,8 @@ public class World {
     private float y;
 
 
-    private static final int WIDTH  = 2000;
-    private static final int HEIGHT = 500;
+    private static final int WIDTH  = 1000;
+    private static final int HEIGHT = 400;
     private static final int treeHeight = 60;
     private int blockType;
     private int[][] map = new int[HEIGHT][WIDTH];
@@ -26,6 +26,12 @@ public class World {
     public void removeBlock(int col, int row) { map[row][col] = 0; }
     public void setBlock(int col, int row, int blockType){map[row][col] = blockType;}
 
+    public int getHEIGHT() {
+        return HEIGHT;
+    }
+    public int getWidth() {
+        return WIDTH;
+    }
 
     private void generate() {
         int groundHeight = 200;

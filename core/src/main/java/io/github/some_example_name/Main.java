@@ -8,14 +8,18 @@ import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.Input;
+import io.github.some_example_name.entity.EntityManager;
+import io.github.some_example_name.entity.Zombie;
 import io.github.some_example_name.hud.HealthBar;
 import io.github.some_example_name.hud.Hotbar;
 import io.github.some_example_name.hud.Inventory;
 import io.github.some_example_name.player.BlockBreaker;
 import io.github.some_example_name.player.BlockPlacer;
 import io.github.some_example_name.player.Player;
+import io.github.some_example_name.player.PlayerSpawn;
 import io.github.some_example_name.world.Background;
 import io.github.some_example_name.world.World;
 
@@ -47,6 +51,8 @@ public class Main extends ApplicationAdapter {
     private Texture walkLeftTex;
     private Animation<TextureRegion> walkRight;
     private Texture walkRightTex;
+    private EntityManager entityManager;
+    private Texture wood_Sword;
 
 
 
@@ -68,6 +74,16 @@ public class Main extends ApplicationAdapter {
         charakterAttack = new Texture("hero_attack.png");
         walkLeftTex = new Texture("Player/hero_walk_left.png");
         walkRightTex = new Texture("Player/hero_walk_right.png");
+        entityManager = new EntityManager();
+        Texture zombieTex = new Texture("zombie.png");
+        Vector2 spawn = PlayerSpawn.findGroundSpawn(world, world.getWidth() / 2);  // Mitte der Welt
+        player = new Player(spawn.x, spawn.y);
+        System.out.println(spawn.x+ "X" + spawn.y+ "Y");
+        entityManager.add(new Zombie(8000, 3000, new TextureRegion(zombieTex), player));
+
+
+// in render():
+
         TextureRegion[][] tmp = TextureRegion.split(walkRightTex, 32, 40);
 
         walkRight = new Animation<>(0.13f, tmp[0]);
@@ -93,6 +109,7 @@ public class Main extends ApplicationAdapter {
         float delta = Gdx.graphics.getDeltaTime();
         camera.position.set(player.getX(), player.getY(), 0);
         camera.update();
+        entityManager.update(delta);
 
 
         if (Gdx.input.isKeyPressed(Input.Keys.D)) {
@@ -111,8 +128,8 @@ public class Main extends ApplicationAdapter {
         if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
             System.exit(1);
         }
-        if (Gdx.input.isKeyPressed(Input.Keys.SPACE)) {
-            velocityY = 500;
+        if (Gdx.input.isKeyJustPressed(Input.Keys.SPACE)) {
+            velocityY = 600;
         }
         if (Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
             stateTime = 0;
@@ -161,6 +178,7 @@ public class Main extends ApplicationAdapter {
         batch.setProjectionMatrix(camera.combined);
         background.draw(batch, camera);
         world.draw(batch);
+        entityManager.render(batch);
 
 
         stateTime += delta;

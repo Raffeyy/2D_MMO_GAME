@@ -10,6 +10,7 @@ public class Lwjgl3Launcher {
     public static void main(String[] args) {
         if (StartupHelper.startNewJvmIfRequired()) return;
 
+
         if (UIUtils.isLinux){
             String display = System.getenv("DISPLAY");
             if (display != null && !display.isEmpty()) GLFW.glfwInitHint(GLFW.GLFW_PLATFORM, GLFW.GLFW_PLATFORM_X11);
@@ -27,7 +28,7 @@ public class Lwjgl3Launcher {
         configuration.setTitle("2D_MMO_GAME");
         configuration.useVsync(true);
         configuration.setForegroundFPS(Lwjgl3ApplicationConfiguration.getDisplayMode().refreshRate + 1);
-        configuration.setWindowedMode(640, 480);
+        configuration.setWindowedMode(1280, 720);
 
         return configuration;
     }
