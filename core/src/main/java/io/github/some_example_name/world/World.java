@@ -19,14 +19,15 @@ public class World {
 
     private static final int WIDTH  = 2000;
     private static final int HEIGHT = 200;
-    private static final int treeHeight = 40;
+    private static final int treeHeight = 60;
     private int[][] map = new int[HEIGHT][WIDTH];
 
     public void removeBlock(int col, int row) { map[row][col] = 0; }
 
 
     private void generate() {
-        int groundHeight = 30;
+        int groundHeight = 200;
+
 
 
         for (int col = 0; col < WIDTH; col++) {
@@ -63,8 +64,9 @@ public class World {
                             continue;
                         }
 
-                        if (dx < trunkPoint) {
-                            map[trunkPoint + dy][col + dx] = 5;
+                        int c = col + dx, r = trunkPoint + dy;
+                        if (c >= 0 && c < WIDTH && r < HEIGHT) {
+                            map[r][c] = 5;
                         }
                     }
 
@@ -74,6 +76,7 @@ public class World {
         }
 
     }
+
 
     public World() {
         generate();
@@ -101,10 +104,10 @@ public class World {
                  else tex = stoneTex;
                     float hell;
 
-                if (zeile >= 28) hell = 1f;          // Oberfläche
+                if (zeile >= 28) hell = 1f;
                 else if (zeile >= 20) hell = 0.7f;
                 else if (zeile >= 10) hell = 0.45f;
-                else hell = 0.25f;                   // ganz tief
+                else hell = 0.25f;
                 batch.setColor(hell, hell, hell, 1f);
 
 

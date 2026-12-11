@@ -8,7 +8,7 @@ import io.github.some_example_name.Main;
 
 public class Lwjgl3Launcher {
     public static void main(String[] args) {
-        if (StartupHelper.startNewJvmIfRequired()) return; // This handles macOS support and helps on Windows.
+        if (StartupHelper.startNewJvmIfRequired()) return;
 
         if (UIUtils.isLinux){
             String display = System.getenv("DISPLAY");

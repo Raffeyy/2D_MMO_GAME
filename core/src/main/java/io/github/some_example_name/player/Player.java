@@ -11,13 +11,13 @@ public class Player {
 
     private float x;
     private float y;
-    private float health;
+    private float health = 190;
     private float maxHealth;
 
     public Player (float startX, float startY) {
         this.x = startX;
         this.y = startY;
-        this.maxHealth = 100;
+        this.maxHealth = 190;
         this.health = maxHealth;
 
     }

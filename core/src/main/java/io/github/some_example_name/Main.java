@@ -86,6 +86,7 @@ public class Main extends ApplicationAdapter {
         boolean playerLeft = false;
         boolean playerRight = false;
 
+
         float delta = Gdx.graphics.getDeltaTime();
         camera.position.set(player.getX(), player.getY(), 0);
         camera.update();
@@ -108,15 +109,13 @@ public class Main extends ApplicationAdapter {
             System.exit(1);
         }
         if (Gdx.input.isKeyPressed(Input.Keys.SPACE)) {
-            velocityY = 400;
+            velocityY = 500;
         }
         if (Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
             stateTime = 0;
             isAttacking = true;
         }
-        if (Gdx.input.isKeyJustPressed(Input.Keys.SHIFT_LEFT)) {
 
-        }
 
 
         boolean inventoryToggle= false;
@@ -157,6 +156,7 @@ public class Main extends ApplicationAdapter {
         background.draw(batch, camera);
         world.draw(batch);
 
+
         stateTime += delta;
 
 
@@ -181,6 +181,7 @@ public class Main extends ApplicationAdapter {
 
 
 
+
         if (inventoryToggle) {
             inventory.draw(batch);
         }
@@ -189,6 +190,8 @@ public class Main extends ApplicationAdapter {
 
         hotbar.draw(batch);
         healthBar.draw(batch, player);
+        healthBar.showPlayerHealth(batch);
+
 
 
         batch.end();
